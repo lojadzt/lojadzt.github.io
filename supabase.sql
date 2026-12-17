@@ -46,6 +46,8 @@ create policy "so admin atualiza" on public.pedidos
 -- Sem policy de delete: ninguém apaga pedido pelo site.
 
 -- Donos da loja (troque/adicione os e-mails Google de vocês)
-insert into public.admins (email) values ('Dztsuporte@gmail.com') on conflict do nothing;
--- insert into public.admins (email) values ('email-do-breno@gmail.com');
--- insert into public.admins (email) values ('email-do-yuri@gmail.com');
+-- Os e-mails dos donos são cadastrados direto no Supabase (não ficam no repositório público):
+-- insert into public.admins (email) values ('email@gmail.com');
+
+-- Unidades (RJ / SP Dourado): cada pedido guarda de qual unidade é
+alter table public.pedidos add column if not exists unidade text not null default 'rj' check (unidade in ('rj','sp'));

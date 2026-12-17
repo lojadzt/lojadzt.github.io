@@ -1,0 +1,33 @@
+/* ===== Ajustes premium DZT ===== */
+header{position:sticky;top:0;z-index:20;transition:height .35s cubic-bezier(.4,0,.2,1),box-shadow .35s,background .35s}
+header.scrolled{height:62px;background:#ffffffe6;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 #e9e1f7,0 10px 30px -18px #2a0a5a55}
+@media(max-width:850px){header.scrolled{height:56px}}
+.campaign{will-change:transform;transform:translate3d(0,var(--py,0px),0) scale(1.04)}
+/* faixa de confiança */
+.ticker{background:var(--ink);color:#e9dcff;overflow:hidden;white-space:nowrap;padding:15px 0;border-top:1px solid #ffffff14}
+.ticker div{display:inline-flex;align-items:center;gap:26px;animation:tick 38s linear infinite;padding-left:26px}
+.ticker span{font:700 12px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ticker i{width:16px;height:6px;transform:skew(-23deg);background:var(--lilac);display:block}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* cards */
+.photo{border-radius:2px}
+.item .price{display:block;margin-top:8px;font-weight:700;font-size:15px;color:var(--ink)}
+.item .price.ask{font-weight:400;color:#7a6f88;font-size:13px}
+.item b{letter-spacing:-.005em}
+/* detalhe do produto */
+.pd-price{font:400 40px/1 Display,Impact,sans-serif;color:var(--deep);margin:14px 0 4px;letter-spacing:.01em}
+.pd-ask{display:block;margin:14px 0 4px;font-weight:700}
+.pick{margin:18px 0 6px}.pick b{font-size:14px}.pick small{color:#6d6479;font-size:13px;margin-left:6px}
+.sizes button{font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.sizes button[aria-pressed=true]{color:#fff;background:var(--purple);border-color:var(--purple)}
+.sizes.need{animation:need .35s}
+@keyframes need{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.size-tag{display:inline-block;margin-left:6px;padding:2px 8px;background:#f1e9ff;color:var(--deep);font-size:12px;font-weight:700}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 0;font-size:15px}.total-line b{font-size:20px}
+/* botão WhatsApp flutuante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:15;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;box-shadow:0 12px 30px -8px #3c0f8acc;transition:transform .25s cubic-bezier(.2,0,0,1),background .2s}
+.fab:hover{transform:translateY(-3px);background:var(--deep)}
+.fab svg{width:27px;height:27px;stroke-width:1.6}
+body:has(dialog[open]) .fab{opacity:0;pointer-events:none}
+@media(max-width:600px){.fab{right:14px;bottom:14px;width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.campaign{transform:none}}
