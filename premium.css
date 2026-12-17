@@ -33,3 +33,6 @@ body:has(dialog[open]) .fab{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}.campaign{transform:none}}
 
 .units a{border-bottom:1px solid #e4dcf2;color:var(--ink)}.units a span{color:var(--purple);font-weight:700}.units a:hover{background:#f7f2ff}
+
+.unit-lead{color:#a79fb5;margin:-8px 0 22px;max-width:60ch}
+.unit-note{display:block;margin-top:10px;color:#9b6dff;font-size:13px;letter-spacing:.02em}
