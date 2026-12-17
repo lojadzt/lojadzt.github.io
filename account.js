@@ -132,7 +132,7 @@ function privacy(){legal('Privacidade e cookies',`<p>A DZT é responsável pelo 
 function terms(){legal('Termos de uso','<p>O catálogo apresenta opções de conjuntos. Cada seleção corresponde a uma unidade por cor. Se quiser acompanhar pelo site, registre sua consulta. Combine tamanhos e quantidades pelo atendimento.</p><p>Salvar ou compartilhar uma consulta não reserva estoque nem efetua uma compra. Confirme disponibilidade, preço, frete, forma de pagamento e prazo com a DZT antes de fechar o pedido.</p><p>O envio é pelos Correios. A equipe atualiza o andamento manualmente. A previsão pode mudar. Consulte o código na página dos Correios para ver as movimentações.</p><p>Use sua própria conta e dados corretos. Não compartilhe seu acesso. O site não processa cartões ou pagamentos.</p>')}
 function returns(){legal('Trocas e devoluções','<h3>Compras à distância</h3><p>Você pode desistir da compra em até 7 dias corridos a partir do recebimento. Avise a DZT pelo WhatsApp ou e-mail, informe o número do pedido e solicite a devolução. A loja orientará a postagem sem custo e providenciará a restituição integral, incluindo o frete.</p><h3>Defeito ou peça incorreta</h3><p>Informe o problema e o código do pedido. Se possível, envie fotos para facilitar o atendimento. Os direitos e prazos legais permanecem garantidos.</p><h3>Tamanho ou preferência</h3><p>Fora do prazo de arrependimento, consulte a loja sobre as condições de troca e as cores e tamanhos disponíveis antes de postar a peça.</p>')}
 function clearLocal(){fav=[];recent=[];bag=[];persist();historyCards();display(scope);cards('new',['5559','cae2','3a4c','95dd']);$('cleared').textContent='Histórico, favoritos e sacola removidos deste navegador.'}
-const handlers={login,logout,detail,look,display,filterBy,like,add,removeItem,unlike,menuOpen,searchOpen,favorites,cartOpen,copyText,shareList,account,privacy,terms,returns,editOrder,clearLocal,manage:()=>account(true),refresh:()=>account(managing,pageNo),next:()=>account(managing,pageNo+1),previous:()=>account(managing,pageNo-1),cancelOrder:()=>$('updateOrder').cancelRequest()}
+const handlers={login,logout,detail,look,display,filterBy,unitTab:u=>display(0,u==='sp'?'sp':'rj'),unitGo:u=>filterBy(0,u==='sp'?'sp':'rj'),like,add,removeItem,unlike,menuOpen,searchOpen,favorites,cartOpen,copyText,shareList,account,privacy,terms,returns,editOrder,clearLocal,manage:()=>account(true),refresh:()=>account(managing,pageNo),next:()=>account(managing,pageNo+1),previous:()=>account(managing,pageNo-1),cancelOrder:()=>$('updateOrder').cancelRequest()}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do],[data-filter]');if(!b)return
  if(b.dataset.filter){filter=b.dataset.filter;renderOrders();return}
@@ -141,9 +141,9 @@ document.addEventListener('click',e=>{
  if(a==='drawer.close()')return d.close()
  if(a==="location.hash='looks'"){location.hash='looks';return}
  if(a==="this.classList.toggle('open')")return b.classList.toggle('open')
- const sw=a.match(/^swap\.bind\(null,'(\w+)'\)\('([a-f0-9]{4})'\)$/)
+ const sw=a.match(/^swap\.bind\(null,'(\w+)'\)\('([a-z0-9]{3,4})'\)$/)
  if(sw)return swap(sw[1],sw[2])
- const m=a.match(/^(\w+)\((?:'([a-f0-9-]+)'|(\d+))?\)$/)
+ const m=a.match(/^(\w+)\((?:'([a-z0-9-]+)'|(\d+))?\)$/)
  if(m&&Object.hasOwn(handlers,m[1]))handlers[m[1]](m[2]??(m[3]?Number(m[3]):undefined))
 })
 if(location.hash==='#conta'){history.replaceState(null,'',location.pathname);account()}

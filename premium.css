@@ -36,3 +36,4 @@ body:has(dialog[open]) .fab{opacity:0;pointer-events:none}
 
 .unit-lead{color:#a79fb5;margin:-8px 0 22px;max-width:60ch}
 .unit-note{display:block;margin-top:10px;color:#9b6dff;font-size:13px;letter-spacing:.02em}
+.units{display:flex;gap:8px;flex-wrap:wrap}.units button{padding:10px 18px;border:1.5px solid #d9cdf0;border-radius:999px;font-size:14px;font-weight:700;color:#4a3d61;transition:.2s}.units button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}#collection>.tabs{margin-bottom:26px}
