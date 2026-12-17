@@ -1,6 +1,6 @@
 const $=x=>document.getElementById(x),d=$('drawer'),cats=['Todos','Polos','Esportivos','Camisas']
 /* UNIDADES — a unidade SP (Dourado) entra quando o catálogo do Rafael chegar */
-const UNIDADES={rj:{nome:'DZT RJ',whats:'5521969898520',ativa:true},sp:{nome:'DZT SP · Dourado',whats:'',ativa:false}}
+const UNIDADES={rj:{nome:'DZT RJ',whats:'5521969898520',ativa:true},sp:{nome:'DZT SP · Dourado',whats:'5516997827212',ativa:false}}
 /* TAMANHOS oferecidos na escolha (a loja confirma a disponibilidade) */
 const TAMANHOS=['P','M','G','GG']
 const models=[
@@ -54,3 +54,5 @@ cards('new',['5559','cae2','3a4c','95dd']);display(0);look('ac4f');historyCards(
 
 {const hd=document.querySelector('header'),cp=document.querySelector('.campaign'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let tk=false
 addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;hd.classList.toggle('scrolled',y>30);if(cp&&!rm&&y<900)cp.style.setProperty('--py',(y*.18).toFixed(1)+'px');tk=false})},{passive:true})}
+
+{const f=$('fab');if(f)f.addEventListener('click',e=>{e.preventDefault();const m=encodeURIComponent('Oi, DZT! Vim pelo site.');show('Fale com a DZT','<p>Escolha a unidade mais perto de você.</p><div class="channels units">'+Object.values(UNIDADES).filter(u=>u.whats).map(u=>`<a target="_blank" rel="noopener noreferrer" href="https://wa.me/${u.whats}?text=${m}"><b>${u.nome}</b><span>WhatsApp</span></a>`).join('')+'</div>')})}

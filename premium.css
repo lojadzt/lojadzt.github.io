@@ -31,3 +31,5 @@ header.scrolled{height:62px;background:#ffffffe6;backdrop-filter:saturate(1.4) b
 body:has(dialog[open]) .fab{opacity:0;pointer-events:none}
 @media(max-width:600px){.fab{right:14px;bottom:14px;width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}.campaign{transform:none}}
+
+.units a{border-bottom:1px solid #e4dcf2;color:var(--ink)}.units a span{color:var(--purple);font-weight:700}.units a:hover{background:#f7f2ff}
